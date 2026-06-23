@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Tracker Dashboard — Campbell Data & Electrical</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:       #07432f;
+  --blossom:      #dd33aa;
+  --blossom-600:  #c0258f;
+  --emerald:      #3eb37f;
+  --paper:        #fdfaef;
+  --sand:         #f4eedd;
+  --ink:          #14201a;
+  --ink-soft:     #434f48;
+  --petal:        #f6d6d7;
+  --blossom-100:  #fce6f4;
+  --brand-grad:   radial-gradient(125% 125% at 84% 6%, #dd33aa 0%, #8e1f6f 24%, #04271a 60%, #02180f 100%);
+  --font-serif:   "Libre Baskerville", Georgia, serif;
+  --font-caps:    Futura, "Trebuchet MS", system-ui, sans-serif;
+  --radius-md:    14px;
+  --radius-lg:    22px;
+  --radius-pill:  999px;
+  --shadow-md:    0 10px 28px rgba(22,32,27,.08);
+  --red:          #e53935;
+  --amber:        #f59e0b;
+  --green:        #3eb37f;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-serif); background: var(--paper); color: var(--ink); line-height: 1.7; font-size: 16px; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(7,67,47,.97); backdrop-filter: blur(8px);
+  padding: 0 32px; display: flex; align-items: center; gap: 0; height: 56px;
+  overflow-x: auto; scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+.nav-brand { font-family: var(--font-caps); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: rgba(253,250,239,.5); white-space: nowrap; margin-right: 24px; flex-shrink: 0; }
+nav a { font-family: var(--font-caps); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: rgba(253,250,239,.7); text-decoration: none; padding: 0 14px; height: 56px; display: flex; align-items: center; white-space: nowrap; transition: color .2s; flex-shrink: 0; }
+nav a:hover { color: var(--blossom); }
+.nav-actions { margin-left: auto; display: flex; gap: 8px; flex-shrink: 0; }
+.btn-sm { font-family: var(--font-caps); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; background: var(--blossom); color: #fff; border: none; border-radius: var(--radius-pill); padding: 7px 14px; cursor: pointer; transition: background .2s; white-space: nowrap; }
+.btn-sm:hover { background: var(--blossom-600); }
+.btn-outline { background: transparent; border: 1px solid rgba(255,255,255,.25); color: rgba(253,250,239,.7); }
+.btn-outline:hover { background: rgba(255,255,255,.08); color: #fff; }
+
+/* HERO */
+.hero { background: var(--brand-grad); padding: 64px 48px 56px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: rgba(221,51,170,.12); filter: blur(60px); }
+.hero-eyebrow { font-family: var(--font-caps); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--blossom); margin-bottom: 14px; }
+.hero h1 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 10px; }
+.hero-sub { color: rgba(253,250,239,.65); font-style: italic; font-size: 1rem; margin-bottom: 20px; }
+.hero-baseline { display: inline-block; font-family: var(--font-caps); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); color: rgba(253,250,239,.8); padding: 6px 14px; border-radius: var(--radius-pill); }
+
+/* EDIT MODE BANNER */
+#edit-banner { display: none; background: var(--blossom); color: #fff; text-align: center; padding: 10px 16px; font-family: var(--font-caps); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+body.editing #edit-banner { display: block; }
+
+/* LAYOUT */
+.page { max-width: 1100px; margin: 0 auto; padding: 64px 48px; }
+.section-eyebrow { font-family: var(--font-caps); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--blossom-600); margin-bottom: 10px; }
+.section-title { font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 700; color: var(--forest); margin-bottom: 28px; }
+
+/* METRIC CARDS */
+.metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 48px; }
+.metric-card { background: var(--sand); border-radius: var(--radius-md); padding: 24px 20px; box-shadow: var(--shadow-md); position: relative; }
+.metric-label { font-family: var(--font-caps); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 8px; }
+.metric-value { font-size: 2rem; font-weight: 700; color: var(--forest); line-height: 1; margin-bottom: 4px; }
+.metric-baseline { font-size: .78rem; color: var(--ink-soft); font-style: italic; }
+.metric-trend { position: absolute; top: 16px; right: 16px; font-size: .85rem; }
+.trend-up   { color: var(--green); }
+.trend-down { color: var(--red); }
+.trend-flat { color: var(--ink-soft); }
+
+/* EDITABLE */
+[contenteditable] { outline: none; border-radius: 4px; transition: background .15s; }
+body.editing [contenteditable] { background: rgba(221,51,170,.07); cursor: text; }
+body.editing [contenteditable]:focus { background: rgba(221,51,170,.13); box-shadow: 0 0 0 2px rgba(221,51,170,.3); }
+
+/* PROGRESS TABLE */
+.progress-wrap { overflow-x: auto; margin-bottom: 48px; }
+.progress-table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 600px; }
+.progress-table th { font-family: var(--font-caps); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); padding: 10px 16px; text-align: left; border-bottom: 2px solid var(--sand); white-space: nowrap; }
+.progress-table th.baseline-col { color: var(--forest); }
+.progress-table td { padding: 14px 16px; border-bottom: 1px solid var(--sand); font-size: .92rem; vertical-align: middle; }
+.progress-table tr:last-child td { border-bottom: none; }
+.progress-table td:first-child { font-weight: 700; color: var(--forest); font-size: .88rem; }
+.progress-table .baseline-cell { background: rgba(7,67,47,.04); font-weight: 700; color: var(--forest); }
+.progress-table .month-cell { color: var(--ink-soft); font-style: italic; }
+.add-month-btn { font-family: var(--font-caps); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; background: var(--sand); border: 1px dashed rgba(7,67,47,.3); color: var(--forest); border-radius: var(--radius-pill); padding: 8px 18px; cursor: pointer; margin-top: 12px; transition: background .2s; }
+.add-month-btn:hover { background: rgba(7,67,47,.08); }
+.add-month-btn { display: none; }
+body.editing .add-month-btn { display: inline-block; }
+
+/* KEYWORDS TABLE */
+.kw-wrap { overflow-x: auto; margin-bottom: 48px; }
+.kw-table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 500px; }
+.kw-table th { font-family: var(--font-caps); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); padding: 10px 16px; text-align: left; border-bottom: 2px solid var(--sand); }
+.kw-table td { padding: 14px 16px; border-bottom: 1px solid var(--sand); font-size: .92rem; }
+.kw-table tr:last-child td { border-bottom: none; }
+.kw-pos { font-family: var(--font-caps); font-size: 11px; letter-spacing: .06em; display: inline-block; padding: 3px 10px; border-radius: var(--radius-pill); font-weight: 700; }
+.pos-good  { background: rgba(62,179,127,.15); color: #1a7a4a; }
+.pos-mid   { background: rgba(245,158,11,.15); color: #92580a; }
+.pos-low   { background: rgba(229,57,53,.1);  color: #a32520; }
+.intent-tag { font-family: var(--font-caps); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); background: var(--sand); padding: 3px 10px; border-radius: var(--radius-pill); }
+.add-kw-btn { font-family: var(--font-caps); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; background: var(--sand); border: 1px dashed rgba(7,67,47,.3); color: var(--forest); border-radius: var(--radius-pill); padding: 8px 18px; cursor: pointer; margin-top: 12px; transition: background .2s; display: none; }
+body.editing .add-kw-btn { display: inline-block; }
+.add-kw-btn:hover { background: rgba(7,67,47,.08); }
+
+/* CRAWL ISSUES */
+.issues-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 48px; }
+.issue-item { display: flex; align-items: flex-start; gap: 14px; background: var(--sand); border-radius: var(--radius-md); padding: 16px 20px; }
+.issue-check { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(7,67,47,.25); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; margin-top: 1px; transition: background .2s, border-color .2s; font-size: .75rem; color: transparent; }
+.issue-item.done .issue-check { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+.issue-item.done .issue-text { text-decoration: line-through; color: var(--ink-soft); opacity: .6; }
+.issue-text { font-size: .9rem; color: var(--ink); flex: 1; }
+.issue-priority { font-family: var(--font-caps); font-size: 8px; letter-spacing: .14em; text-transform: uppercase; padding: 3px 9px; border-radius: var(--radius-pill); flex-shrink: 0; margin-top: 2px; }
+.pri-high   { background: rgba(229,57,53,.1);  color: #a32520; }
+.pri-medium { background: rgba(245,158,11,.12); color: #92580a; }
+.pri-low    { background: rgba(62,179,127,.12); color: #1a7a4a; }
+.add-issue-btn { font-family: var(--font-caps); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; background: var(--sand); border: 1px dashed rgba(7,67,47,.3); color: var(--forest); border-radius: var(--radius-pill); padding: 8px 18px; cursor: pointer; transition: background .2s; display: none; }
+body.editing .add-issue-btn { display: inline-block; }
+.add-issue-btn:hover { background: rgba(7,67,47,.08); }
+
+/* NOTES */
+.notes-box { background: var(--sand); border-radius: var(--radius-md); padding: 28px; min-height: 120px; font-size: .95rem; color: var(--ink-soft); font-style: italic; line-height: 1.75; }
+
+/* COMPETITOR SECTION */
+.comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 48px; }
+.comp-card { background: var(--sand); border-radius: var(--radius-md); padding: 16px 18px; font-size: .88rem; color: var(--ink-soft); }
+.comp-card strong { display: block; color: var(--forest); font-size: .95rem; margin-bottom: 4px; }
+
+/* FOOTER */
+footer { background: var(--forest); padding: 36px 48px; text-align: center; }
+.footer-text { font-family: var(--font-caps); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: rgba(253,250,239,.4); }
+footer a { color: var(--blossom); text-decoration: none; }
+
+/* SAVE TOAST */
+#toast { position: fixed; bottom: 24px; right: 24px; background: var(--forest); color: var(--paper); padding: 12px 20px; border-radius: var(--radius-pill); font-family: var(--font-caps); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; pointer-events: none; z-index: 999; }
+#toast.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) { .hero, .page, footer { padding-left: 20px; padding-right: 20px; } nav { padding: 0 12px; } }
+</style>
+</head>
+<body>
+
+<div id="edit-banner">✏️ Edit mode on — click any value to update it. Changes save automatically.</div>
+<div id="toast">Saved ✓</div>
+
+<nav>
+  <span class="nav-brand">CDE · SEO Tracker</span>
+  <a href="#metrics">Metrics</a>
+  <a href="#progress">Progress</a>
+  <a href="#keywords">Keywords</a>
+  <a href="#issues">Crawl Issues</a>
+  <a href="#notes">Notes</a>
+  <div class="nav-actions">
+    <button class="btn-sm btn-outline" onclick="window.location.href='index.html'">← Proposal</button>
+    <button class="btn-sm" id="edit-toggle" onclick="toggleEdit()">Edit Mode</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <p class="hero-eyebrow">Campbell Data &amp; Electrical</p>
+  <h1>SEO &amp; Socials Tracker</h1>
+  <p class="hero-sub">Track progress from baseline through to results — updated monthly.</p>
+  <span class="hero-baseline">Baseline: June 2026</span>
+</div>
+
+<!-- METRICS -->
+<div class="page" id="metrics">
+  <p class="section-eyebrow">Where we started</p>
+  <h2 class="section-title">Baseline Metrics — June 2026</h2>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <p class="metric-label">Domain Authority</p>
+      <p class="metric-value" id="m-da" contenteditable="false">5</p>
+      <p class="metric-baseline">Baseline: 5 &nbsp;·&nbsp; Feb was 4</p>
+      <span class="metric-trend trend-flat" title="No change yet">—</span>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">Page Authority</p>
+      <p class="metric-value" id="m-pa" contenteditable="false">15</p>
+      <p class="metric-baseline">Baseline: 15</p>
+      <span class="metric-trend trend-flat">—</span>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">Brand Authority</p>
+      <p class="metric-value" id="m-ba" contenteditable="false">1</p>
+      <p class="metric-baseline">Baseline: 1</p>
+      <span class="metric-trend trend-flat">—</span>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">Keywords Ranking</p>
+      <p class="metric-value" id="m-kw" contenteditable="false">2</p>
+      <p class="metric-baseline">Baseline: 2 tracked</p>
+      <span class="metric-trend trend-flat">—</span>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">Indexed Pages</p>
+      <p class="metric-value" id="m-idx" contenteditable="false">21</p>
+      <p class="metric-baseline">Baseline: 21</p>
+      <span class="metric-trend trend-flat">—</span>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">Site Speed Score</p>
+      <p class="metric-value" id="m-spd" contenteditable="false">83</p>
+      <p class="metric-baseline">Grade B · 1.25s load</p>
+      <span class="metric-trend trend-flat">—</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS TABLE -->
+<div style="background:var(--sand); padding:64px 0;">
+  <div class="page" style="padding-top:0; padding-bottom:0;" id="progress">
+    <p class="section-eyebrow">Month by month</p>
+    <h2 class="section-title">Progress Over Time</h2>
+    <div class="progress-wrap">
+      <table class="progress-table" id="progress-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th class="baseline-col">Jun 2026 (Baseline)</th>
+            <th>Jul 2026</th>
+            <th>Aug 2026</th>
+            <th>Sep 2026</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Domain Authority</td>
+            <td class="baseline-cell">5</td>
+            <td class="month-cell" contenteditable="false">—</td>
+            <td class="month-cell" contenteditable="false">—</td>
+            <td class="month-cell" contenteditable="false">—</td>
+          </tr>
+          <tr>
+            <td>Page Authority</td>
+            <td class="baseline-cell">15</td>
+            <td class="month-cell" contenteditable="false">—</td>
+            <td class="month-cell" contenteditable="false">—</td>
+            <td class="month-cell" contenteditable="false">—</td>
+          </tr>
+          <tr>
+            <td>Brand Authority</td>
+            <td class="baseline-cell">1</td>
+            <td class="month-cell" contenteditable="false">—</td>
+            <td class="month-cell" contenteditable="false">—</td>
+            <td class="month-cell" contenteditable="false">—</td>
+          </tr>
+          <tr>
+            <td>Keywords Ranking</td>
+            <td class="baseline-cell">2</td>
+            <td class="month-cell" contenteditable="false">—</td>
+            <td class="month-cell" contenteditable="false">—</td>
+            <td class="month-cell" contenteditable="false">—</td>
+          </tr>
+          <tr>
+            <td>Indexed Pages</td>
+            <td class="baseline-cell">21</td>
+            <td class="month-cell" contenteditable="false">—</td>
+            <td class="month-cell" contenteditable="false">—</td>
+            <td class="month-cell" contenteditable="false">—</td>
+          </tr>
+          <tr>
+            <td>Site Speed Score</td>
+            <td class="baseline-cell">83</td>
+            <td class="month-cell" contenteditable="false">—</td>
+            <td class="month-cell" contenteditable="false">—</td>
+            <td class="month-cell" contenteditable="false">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <button class="add-month-btn" onclick="addMonth()">+ Add Next Month</button>
+  </div>
+</div>
+
+<!-- KEYWORDS -->
+<div class="page" id="keywords">
+  <p class="section-eyebrow">Search rankings</p>
+  <h2 class="section-title">Keyword Tracker</h2>
+  <div class="kw-wrap">
+    <table class="kw-table" id="kw-table">
+      <thead>
+        <tr>
+          <th>Keyword</th>
+          <th>Position</th>
+          <th>Monthly Volume</th>
+          <th>Intent</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td contenteditable="false">campbell electrics</td>
+          <td><span class="kw-pos pos-good" contenteditable="false">4–10</span></td>
+          <td contenteditable="false">20</td>
+          <td><span class="intent-tag">Commercial</span></td>
+          <td contenteditable="false" style="color:var(--ink-soft); font-style:italic;">Brand search — maintain position</td>
+        </tr>
+        <tr>
+          <td contenteditable="false">commercial electrician pakenham</td>
+          <td><span class="kw-pos pos-mid" contenteditable="false">21–30</span></td>
+          <td contenteditable="false">14</td>
+          <td><span class="intent-tag">Informational</span></td>
+          <td contenteditable="false" style="color:var(--ink-soft); font-style:italic;">Target to move into top 10</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <button class="add-kw-btn" onclick="addKeyword()">+ Add Keyword</button>
+
+  <div style="margin-top:32px;">
+    <p class="section-eyebrow">Target content topics</p>
+    <h3 style="font-size:1rem; color:var(--forest); margin-bottom:16px;">Primary Keyword Categories to Build</h3>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:12px;">
+      <div style="background:var(--sand); border-radius:var(--radius-md); padding:14px 18px; font-size:.88rem; color:var(--ink-soft);">💡 Office Lighting Upgrades</div>
+      <div style="background:var(--sand); border-radius:var(--radius-md); padding:14px 18px; font-size:.88rem; color:var(--ink-soft);">🔬 Thermographic Scanning Services</div>
+      <div style="background:var(--sand); border-radius:var(--radius-md); padding:14px 18px; font-size:.88rem; color:var(--ink-soft);">⚡ Commercial Electrician Services</div>
+      <div style="background:var(--sand); border-radius:var(--radius-md); padding:14px 18px; font-size:.88rem; color:var(--ink-soft);">🔧 Electrical Maintenance Services</div>
+      <div style="background:var(--sand); border-radius:var(--radius-md); padding:14px 18px; font-size:.88rem; color:var(--ink-soft);">🌿 Energy-Efficient Solutions</div>
+    </div>
+  </div>
+</div>
+
+<!-- CRAWL ISSUES -->
+<div style="background:var(--sand); padding:64px 0;">
+  <div class="page" style="padding-top:0; padding-bottom:0;" id="issues">
+    <p class="section-eyebrow">From the SEO Starter Report</p>
+    <h2 class="section-title">Crawl Issues — Fix List</h2>
+    <p style="color:var(--ink-soft); font-style:italic; margin-bottom:24px; font-size:.9rem;">Click the circle to mark an issue as fixed.</p>
+    <div class="issues-list" id="issues-list">
+      <div class="issue-item" data-id="i1">
+        <div class="issue-check" onclick="toggleIssue(this)">✓</div>
+        <span class="issue-text">Review and fix crawl errors from site crawl report (full issues log attached to report)</span>
+        <span class="issue-priority pri-high">High</span>
+      </div>
+      <div class="issue-item" data-id="i2">
+        <div class="issue-check" onclick="toggleIssue(this)">✓</div>
+        <span class="issue-text">Check robots.txt file is not blocking AI crawlers / bots</span>
+        <span class="issue-priority pri-high">High</span>
+      </div>
+      <div class="issue-item" data-id="i3">
+        <div class="issue-check" onclick="toggleIssue(this)">✓</div>
+        <span class="issue-text">Keep XML sitemap current and submitted to Google Search Console</span>
+        <span class="issue-priority pri-high">High</span>
+      </div>
+      <div class="issue-item" data-id="i4">
+        <div class="issue-check" onclick="toggleIssue(this)">✓</div>
+        <span class="issue-text">Add schema markups to key pages</span>
+        <span class="issue-priority pri-medium">Medium</span>
+      </div>
+      <div class="issue-item" data-id="i5">
+        <div class="issue-check" onclick="toggleIssue(this)">✓</div>
+        <span class="issue-text">Fix internal links — every page should have links to other pages</span>
+        <span class="issue-priority pri-medium">Medium</span>
+      </div>
+      <div class="issue-item" data-id="i6">
+        <div class="issue-check" onclick="toggleIssue(this)">✓</div>
+        <span class="issue-text">Fix external links — logo links and other outbound links</span>
+        <span class="issue-priority pri-medium">Medium</span>
+      </div>
+      <div class="issue-item" data-id="i7">
+        <div class="issue-check" onclick="toggleIssue(this)">✓</div>
+        <span class="issue-text">Check all media files are optimised with SEO-aligned alt text</span>
+        <span class="issue-priority pri-low">Low</span>
+      </div>
+      <div class="issue-item" data-id="i8">
+        <div class="issue-check" onclick="toggleIssue(this)">✓</div>
+        <span class="issue-text">Improve site speed score from 83 (Grade B) toward 90+</span>
+        <span class="issue-priority pri-low">Low</span>
+      </div>
+    </div>
+    <button class="add-issue-btn" onclick="addIssue()">+ Add Issue</button>
+  </div>
+</div>
+
+<!-- COMPETITOR CONTEXT -->
+<div class="page" id="competitors">
+  <p class="section-eyebrow">Competitive landscape</p>
+  <h2 class="section-title">What Competitors Are Doing</h2>
+  <p style="color:var(--ink-soft); font-style:italic; margin-bottom:24px; font-size:.9rem;">Competitor sites supporting their search results with presence on these platforms:</p>
+  <div class="comp-grid">
+    <div class="comp-card"><strong>TrustPilot</strong>Reviews &amp; credibility signals</div>
+    <div class="comp-card"><strong>Facebook</strong>Social presence &amp; local trust</div>
+    <div class="comp-card"><strong>Instagram</strong>Visual work showcase</div>
+    <div class="comp-card"><strong>YouTube</strong>Video content for search</div>
+    <div class="comp-card"><strong>Yelp</strong>Directory listing &amp; reviews</div>
+  </div>
+</div>
+
+<!-- NOTES -->
+<div style="background:var(--sand); padding:64px 0;">
+  <div class="page" style="padding-top:0; padding-bottom:0;" id="notes">
+    <p class="section-eyebrow">Running log</p>
+    <h2 class="section-title">Monthly Notes</h2>
+    <div class="notes-box" id="notes-content" contenteditable="false">Add your monthly notes here — what changed, what's working, what to focus on next...</div>
+  </div>
+</div>
+
+<footer>
+  <p class="footer-text">Campbell Data &amp; Electrical · SEO Tracker · <a href="index.html">View Proposal →</a> · Prepared by <a href="mailto:sonja@blossomingbusiness.com.au">Blossoming Business AI</a></p>
+</footer>
+
+<script>
+// ── STATE ──
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let isEditing = false;
+let monthCount = 3; // Jul, Aug, Sep already added
+let saveTimer;
+
+function load(key, fallback) {
+  try { const v = localStorage.getItem('cde_'+key); return v !== null ? JSON.parse(v) : fallback; } catch(e) { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem('cde_'+key, JSON.stringify(value)); } catch(e) {}
+}
+
+// ── EDIT MODE ──
+function toggleEdit() {
+  isEditing = !isEditing;
+  document.body.classList.toggle('editing', isEditing);
+  document.getElementById('edit-toggle').textContent = isEditing ? 'Done Editing' : 'Edit Mode';
+
+  const editables = document.querySelectorAll('[contenteditable]');
+  editables.forEach(el => {
+    el.contentEditable = isEditing ? 'true' : 'false';
+    if (isEditing) el.addEventListener('input', onEdit);
+    else el.removeEventListener('input', onEdit);
+  });
+}
+
+function onEdit() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveAll, 800);
+}
+
+// ── SAVE / RESTORE ──
+function saveAll() {
+  // Metric cards
+  ['da','pa','ba','kw','idx','spd'].forEach(id => {
+    const el = document.getElementById('m-'+id);
+    if (el) save('metric_'+id, el.innerHTML);
+  });
+  // Progress table cells
+  const cells = document.querySelectorAll('.month-cell');
+  const cellData = Array.from(cells).map(c => c.innerHTML);
+  save('progress_cells', cellData);
+  // Progress table headers
+  const ths = document.querySelectorAll('#progress-table thead th');
+  const thData = Array.from(ths).map(t => t.innerHTML);
+  save('progress_headers', thData);
+  // Keyword rows
+  save('kw_html', document.getElementById('kw-table').querySelector('tbody').innerHTML);
+  // Issues
+  const issueStates = {};
+  document.querySelectorAll('.issue-item').forEach(el => {
+    issueStates[el.dataset.id] = el.classList.contains('done');
+  });
+  save('issue_states', issueStates);
+  save('issues_html', document.getElementById('issues-list').innerHTML);
+  // Notes
+  save('notes', document.getElementById('notes-content').innerHTML);
+  // Month count
+  save('month_count', monthCount);
+
+  showToast();
+}
+
+function restoreAll() {
+  ['da','pa','ba','kw','idx','spd'].forEach(id => {
+    const el = document.getElementById('m-'+id);
+    const v = load('metric_'+id, null);
+    if (el && v !== null) el.innerHTML = v;
+  });
+
+  const savedHeaders = load('progress_headers', null);
+  if (savedHeaders) {
+    const ths = document.querySelectorAll('#progress-table thead th');
+    savedHeaders.forEach((h,i) => { if(ths[i]) ths[i].innerHTML = h; });
+  }
+
+  const savedCells = load('progress_cells', null);
+  if (savedCells) {
+    const cells = document.querySelectorAll('.month-cell');
+    savedCells.forEach((c,i) => { if(cells[i]) cells[i].innerHTML = c; });
+  }
+
+  const kwHtml = load('kw_html', null);
+  if (kwHtml) document.getElementById('kw-table').querySelector('tbody').innerHTML = kwHtml;
+
+  const issuesHtml = load('issues_html', null);
+  if (issuesHtml) {
+    document.getElementById('issues-list').innerHTML = issuesHtml;
+    document.querySelectorAll('.issue-check').forEach(el => el.addEventListener('click', function(){ toggleIssue(this); }));
+  } else {
+    // Restore just the done states
+    const issueStates = load('issue_states', {});
+    Object.entries(issueStates).forEach(([id, done]) => {
+      const el = document.querySelector(`.issue-item[data-id="${id}"]`);
+      if (el && done) el.classList.add('done');
+    });
+  }
+
+  const notes = load('notes', null);
+  if (notes) document.getElementById('notes-content').innerHTML = notes;
+
+  monthCount = load('month_count', 3);
+}
+
+// ── ADD MONTH ──
+function addMonth() {
+  monthCount++;
+  const now = new Date();
+  const future = new Date(now.getFullYear(), now.getMonth() + monthCount - 2, 1);
+  const label = MONTHS[future.getMonth()] + ' ' + future.getFullYear();
+
+  // Add header
+  const thead = document.querySelector('#progress-table thead tr');
+  const th = document.createElement('th');
+  th.textContent = label;
+  thead.appendChild(th);
+
+  // Add cells
+  const rows = document.querySelectorAll('#progress-table tbody tr');
+  rows.forEach(row => {
+    const td = document.createElement('td');
+    td.className = 'month-cell';
+    td.contentEditable = 'true';
+    td.textContent = '—';
+    td.addEventListener('input', onEdit);
+    row.appendChild(td);
+  });
+  saveAll();
+}
+
+// ── ADD KEYWORD ──
+function addKeyword() {
+  const tbody = document.querySelector('#kw-table tbody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td contenteditable="true">new keyword</td>
+    <td><span class="kw-pos pos-low" contenteditable="true">—</span></td>
+    <td contenteditable="true">—</td>
+    <td><span class="intent-tag">—</span></td>
+    <td contenteditable="true" style="color:var(--ink-soft); font-style:italic;">Add notes</td>
+  `;
+  tbody.appendChild(tr);
+  tr.querySelectorAll('[contenteditable]').forEach(el => el.addEventListener('input', onEdit));
+  saveAll();
+}
+
+// ── TOGGLE ISSUE ──
+function toggleIssue(btn) {
+  const item = btn.closest('.issue-item');
+  item.classList.toggle('done');
+  saveAll();
+}
+
+// ── ADD ISSUE ──
+let issueCounter = 20;
+function addIssue() {
+  issueCounter++;
+  const id = 'i' + issueCounter;
+  const div = document.createElement('div');
+  div.className = 'issue-item';
+  div.dataset.id = id;
+  div.innerHTML = `
+    <div class="issue-check" onclick="toggleIssue(this)">✓</div>
+    <span class="issue-text" contenteditable="true">Describe the issue...</span>
+    <span class="issue-priority pri-medium">Medium</span>
+  `;
+  document.getElementById('issues-list').appendChild(div);
+  div.querySelector('[contenteditable]').addEventListener('input', onEdit);
+  saveAll();
+}
+
+// ── TOAST ──
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  restoreAll();
+  // Wire up existing editable inputs for autosave
+  document.querySelectorAll('[contenteditable]').forEach(el => el.addEventListener('input', onEdit));
+});
+</script>
+</body>
+</html>
