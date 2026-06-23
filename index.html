@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO & Socials Plan — Campbell Data & Electrical</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:       #07432f;
+  --blossom:      #dd33aa;
+  --blossom-600:  #c0258f;
+  --blossom-700:  #9c1c79;
+  --emerald:      #3eb37f;
+  --paper:        #fdfaef;
+  --sand:         #f4eedd;
+  --ink:          #14201a;
+  --ink-soft:     #434f48;
+  --petal:        #f6d6d7;
+  --blossom-100:  #fce6f4;
+  --brand-grad:   radial-gradient(125% 125% at 84% 6%, #dd33aa 0%, #8e1f6f 24%, #04271a 60%, #02180f 100%);
+  --font-serif:   "Libre Baskerville", Georgia, serif;
+  --font-caps:    Futura, "Trebuchet MS", system-ui, sans-serif;
+  --radius-md:    14px;
+  --radius-lg:    22px;
+  --radius-pill:  999px;
+  --shadow-md:    0 10px 28px rgba(22,32,27,.08);
+  --shadow-lg:    0 20px 48px rgba(22,32,27,.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 17px;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(7,67,47,.97);
+  backdrop-filter: blur(8px);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 56px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+.nav-brand {
+  font-family: var(--font-caps);
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(253,250,239,.5);
+  white-space: nowrap;
+  margin-right: 24px;
+  flex-shrink: 0;
+}
+nav a {
+  font-family: var(--font-caps);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(253,250,239,.7);
+  text-decoration: none;
+  padding: 0 14px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: color .2s;
+  flex-shrink: 0;
+}
+nav a:hover { color: var(--blossom); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--brand-grad);
+  padding: 96px 48px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  right: -80px; top: -80px;
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  background: rgba(221,51,170,.12);
+  filter: blur(60px);
+}
+.hero-eyebrow {
+  font-family: var(--font-caps);
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--blossom);
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.15;
+  max-width: 640px;
+  margin-bottom: 20px;
+}
+.hero-sub {
+  color: rgba(253,250,239,.75);
+  font-size: 1.1rem;
+  max-width: 520px;
+  margin-bottom: 36px;
+  font-style: italic;
+}
+.hero-meta {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.hero-chip {
+  font-family: var(--font-caps);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.15);
+  color: rgba(253,250,239,.85);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+}
+
+/* ── SECTIONS ── */
+section { padding: 80px 48px; max-width: 960px; margin: 0 auto; }
+section.full-width { max-width: 100%; padding: 80px 0; }
+
+.section-eyebrow {
+  font-family: var(--font-caps);
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--blossom-600);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 32px;
+  line-height: 1.25;
+}
+
+/* ── GOALS ── */
+#goals { background: var(--paper); }
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.goal-card {
+  background: var(--sand);
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  border-left: 3px solid var(--emerald);
+  box-shadow: var(--shadow-md);
+}
+.goal-icon { font-size: 1.6rem; margin-bottom: 10px; }
+.goal-card h3 { font-size: 1rem; color: var(--forest); }
+
+/* ── OUTLINE ── */
+#outline { background: var(--sand); max-width: 100%; padding: 80px 48px; }
+#outline .inner { max-width: 960px; margin: 0 auto; }
+.outline-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 16px;
+}
+@media (max-width: 640px) { .outline-grid { grid-template-columns: 1fr; } }
+.outline-box {
+  background: var(--paper);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+}
+.outline-box h3 {
+  font-family: var(--font-caps);
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--blossom-600);
+  margin-bottom: 12px;
+}
+.outline-box p { color: var(--ink-soft); line-height: 1.75; }
+
+/* ── TARGET AREAS ── */
+#targets { background: var(--paper); }
+.target-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.target-card {
+  background: var(--sand);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s;
+}
+.target-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.target-card-header {
+  padding: 28px 28px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.target-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.target-icon.ai     { background: var(--blossom-100); }
+.target-icon.gmb    { background: #e8f5e9; }
+.target-icon.seo    { background: #e3f2fd; }
+.target-icon.fb     { background: #e8eaf6; }
+.target-card-header h3 {
+  font-size: 1.05rem;
+  color: var(--forest);
+  margin-bottom: 4px;
+}
+.target-label {
+  font-family: var(--font-caps);
+  font-size: 9px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.target-toggle {
+  margin-left: auto;
+  font-size: 1.2rem;
+  color: var(--blossom);
+  transition: transform .3s;
+  flex-shrink: 0;
+}
+.target-card.open .target-toggle { transform: rotate(45deg); }
+.target-summary {
+  padding: 0 28px 20px;
+  color: var(--ink-soft);
+  font-size: .95rem;
+  font-style: italic;
+}
+.target-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .4s ease;
+}
+.target-card.open .target-detail { max-height: 800px; }
+.target-detail-inner {
+  padding: 20px 28px 28px;
+  border-top: 1px solid rgba(7,67,47,.08);
+}
+.target-detail-inner ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.target-detail-inner ul li {
+  display: flex;
+  gap: 10px;
+  color: var(--ink-soft);
+  font-size: .92rem;
+  line-height: 1.6;
+}
+.target-detail-inner ul li::before {
+  content: '→';
+  color: var(--blossom);
+  flex-shrink: 0;
+  font-style: normal;
+}
+
+/* ── TIMELINE ── */
+#timeline { background: var(--forest); max-width: 100%; padding: 80px 48px; }
+#timeline .inner { max-width: 960px; margin: 0 auto; }
+#timeline .section-eyebrow { color: var(--blossom); }
+#timeline .section-title { color: var(--paper); }
+.timeline-track {
+  position: relative;
+  padding-left: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.timeline-track::before {
+  content: '';
+  position: absolute;
+  left: 13px; top: 12px; bottom: 12px;
+  width: 2px;
+  background: rgba(253,250,239,.15);
+}
+.timeline-step {
+  position: relative;
+  padding: 0 0 32px 32px;
+}
+.timeline-step:last-child { padding-bottom: 0; }
+.timeline-dot {
+  position: absolute;
+  left: -13px; top: 4px;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--forest);
+  border: 2px solid rgba(253,250,239,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-caps);
+  font-size: 9px;
+  letter-spacing: .06em;
+  color: rgba(253,250,239,.6);
+  transition: border-color .3s, background .3s;
+}
+.timeline-step.active .timeline-dot {
+  background: var(--blossom);
+  border-color: var(--blossom);
+  color: #fff;
+}
+.timeline-step h4 {
+  color: var(--paper);
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+.timeline-step p {
+  color: rgba(253,250,239,.55);
+  font-size: .88rem;
+  font-style: italic;
+}
+.timeline-optional {
+  margin-top: 32px;
+  padding: 20px 24px;
+  background: rgba(221,51,170,.12);
+  border: 1px solid rgba(221,51,170,.25);
+  border-radius: var(--radius-md);
+}
+.timeline-optional p {
+  color: rgba(253,250,239,.7);
+  font-size: .9rem;
+}
+.timeline-optional strong { color: var(--blossom); }
+
+/* ── COSTS ── */
+#costs { background: var(--sand); max-width: 100%; padding: 80px 48px; }
+#costs .inner { max-width: 960px; margin: 0 auto; }
+.costs-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  margin-bottom: 32px;
+}
+.costs-table th {
+  font-family: var(--font-caps);
+  font-size: 9px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding: 0 20px 8px;
+  text-align: left;
+}
+.costs-table td {
+  background: var(--paper);
+  padding: 18px 20px;
+  vertical-align: top;
+}
+.costs-table tr td:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
+.costs-table tr td:last-child  { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+.cost-item { font-size: .95rem; color: var(--ink); }
+.cost-hours {
+  font-family: var(--font-caps);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--blossom-600);
+  white-space: nowrap;
+}
+.cost-range {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--forest);
+  white-space: nowrap;
+  text-align: right;
+}
+.costs-total {
+  background: var(--forest);
+  border-radius: var(--radius-md);
+  padding: 28px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.costs-total-label {
+  font-family: var(--font-caps);
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(253,250,239,.6);
+  margin-bottom: 6px;
+}
+.costs-total-amount {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--paper);
+}
+.costs-total-note {
+  font-size: .85rem;
+  color: rgba(253,250,239,.5);
+  font-style: italic;
+}
+.cost-note-box {
+  margin-top: 24px;
+  background: var(--petal);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+}
+.cost-note-box p {
+  font-size: .9rem;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+.cost-note-box p + p { margin-top: 8px; }
+
+/* ── HANDOVER ── */
+#handover { background: var(--paper); }
+.handover-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.handover-item {
+  background: var(--sand);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: .92rem;
+  color: var(--ink-soft);
+}
+.handover-item::before {
+  content: '✓';
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(62,179,127,.15);
+  color: var(--emerald);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem;
+  flex-shrink: 0;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--brand-grad);
+  padding: 56px 48px;
+  text-align: center;
+}
+.footer-eyebrow {
+  font-family: var(--font-caps);
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(253,250,239,.5);
+  margin-bottom: 12px;
+}
+.footer-brand {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.footer-tagline {
+  font-style: italic;
+  color: rgba(253,250,239,.6);
+  font-size: .9rem;
+  margin-bottom: 20px;
+}
+.footer-contact a {
+  color: var(--blossom);
+  text-decoration: none;
+  font-size: .9rem;
+}
+
+/* ── ANIMATIONS ── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-up:nth-child(2) { transition-delay: .08s; }
+.fade-up:nth-child(3) { transition-delay: .16s; }
+.fade-up:nth-child(4) { transition-delay: .24s; }
+.fade-up:nth-child(5) { transition-delay: .32s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .hero, section, #outline, #timeline, #costs, footer { padding-left: 24px; padding-right: 24px; }
+  nav { padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">CDE · SEO Plan</span>
+  <a href="#goals">Goals</a>
+  <a href="#outline">Overview</a>
+  <a href="#targets">Focus Areas</a>
+  <a href="#timeline">Timeline</a>
+  <a href="#costs">Investment</a>
+  <a href="#handover">Handover</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">Prepared for Natasha Campbell</p>
+  <h1>Your SEO &amp; Socials Growth Plan</h1>
+  <p class="hero-sub">A clear, step-by-step strategy to bring more enquiries through the door — online and locally.</p>
+  <div class="hero-meta">
+    <span class="hero-chip">Campbell Data &amp; Electrical</span>
+    <span class="hero-chip">Starting June / July 2026</span>
+    <span class="hero-chip">4 Target Areas</span>
+    <span class="hero-chip">10-Step Roadmap</span>
+  </div>
+</div>
+
+<!-- GOALS -->
+<section id="goals">
+  <p class="section-eyebrow">Why we're doing this</p>
+  <h2 class="section-title">Project Goals</h2>
+  <div class="goals-grid">
+    <div class="goal-card fade-up">
+      <div class="goal-icon">📈</div>
+      <h3>Increase Incoming Enquiries</h3>
+    </div>
+    <div class="goal-card fade-up">
+      <div class="goal-icon">💰</div>
+      <h3>Increased Sales</h3>
+    </div>
+    <div class="goal-card fade-up">
+      <div class="goal-icon">🌐</div>
+      <h3>Increased Online Presence</h3>
+    </div>
+    <div class="goal-card fade-up">
+      <div class="goal-icon">📍</div>
+      <h3>Increased Local Presence</h3>
+    </div>
+  </div>
+</section>
+
+<!-- OUTLINE -->
+<div id="outline" style="background:var(--sand); padding:80px 48px;">
+  <div class="inner" style="max-width:960px; margin:0 auto;">
+    <p class="section-eyebrow">The big picture</p>
+    <h2 class="section-title">Project Overview</h2>
+    <div class="outline-grid">
+      <div class="outline-box fade-up">
+        <h3>The What</h3>
+        <p>To enhance the work done to improve the website — and now use the website and other online search engines to draw in more clients through enquiries.</p>
+      </div>
+      <div class="outline-box fade-up">
+        <h3>The How</h3>
+        <p>Draw more people to the website using SEO and GEO/AI enhancements, show up higher on Google &amp; Bing, appear in AI tools like ChatGPT and Claude, and build a social presence that supports it all.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TARGET AREAS -->
+<section id="targets">
+  <p class="section-eyebrow">Where we're focusing</p>
+  <h2 class="section-title">The 4 Target Areas</h2>
+  <p style="color:var(--ink-soft); margin-bottom:32px; font-style:italic;">Tap any area to see what's involved.</p>
+  <div class="target-grid">
+
+    <!-- AI/GEO -->
+    <div class="target-card fade-up" onclick="toggleCard(this)">
+      <div class="target-card-header">
+        <div class="target-icon ai">🤖</div>
+        <div>
+          <h3>AI / GEO</h3>
+          <span class="target-label">ChatGPT · Claude · Perplexity</span>
+        </div>
+        <div class="target-toggle">+</div>
+      </div>
+      <p class="target-summary">Over 50% of searches now happen inside AI tools. We'll make sure CDE shows up there too.</p>
+      <div class="target-detail">
+        <div class="target-detail-inner">
+          <ul>
+            <li>Build AI trust — clearly demonstrate credentials, expertise, and who CDE is</li>
+            <li>Display trust signals: awards, certifications, testimonials, case studies</li>
+            <li>Rewrite pages so AI can easily read them — clear headings, direct answers in first 200 words</li>
+            <li>Add FAQ sections that map to conversational AI queries</li>
+            <li>Get CDE mentioned on other trusted websites and sources</li>
+            <li>Schema markups and robots.txt checks so AI crawlers can find you</li>
+            <li>Regular checks in ChatGPT, Claude, Perplexity — note who gets cited and adjust</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- GMB -->
+    <div class="target-card fade-up" onclick="toggleCard(this)">
+      <div class="target-card-header">
+        <div class="target-icon gmb">📍</div>
+        <div>
+          <h3>Google My Business / Bing</h3>
+          <span class="target-label">Local Search Profiles</span>
+        </div>
+        <div class="target-toggle">+</div>
+      </div>
+      <p class="target-summary">A polished local profile is one of the fastest ways to appear when nearby people search for an electrician.</p>
+      <div class="target-detail">
+        <div class="target-detail-inner">
+          <ul>
+            <li>Fully optimise both Google My Business and Bing Places profiles</li>
+            <li>Set up Bing Places if not already active</li>
+            <li>Drive more testimonials / reviews</li>
+            <li>Regular posting to both pages</li>
+            <li>Keep opening hours current (especially holidays)</li>
+            <li>Post special offers to attract local searches</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO -->
+    <div class="target-card fade-up" onclick="toggleCard(this)">
+      <div class="target-card-header">
+        <div class="target-icon seo">🔍</div>
+        <div>
+          <h3>SEO — Website</h3>
+          <span class="target-label">Google · Bing Rankings</span>
+        </div>
+        <div class="target-toggle">+</div>
+      </div>
+      <p class="target-summary">Getting the website in order so search engines rank it well and the right people find CDE.</p>
+      <div class="target-detail">
+        <div class="target-detail-inner">
+          <ul>
+            <li>Fix existing crawl errors (from the SEO Starter Report)</li>
+            <li>Keyword research — find the best terms for CDE's services and area</li>
+            <li>Install keywords across pages using Yoast SEO</li>
+            <li>Blog creation for additional keyword reach</li>
+            <li>Map out future pages for expanded coverage</li>
+            <li>Check all media files for SEO alignment</li>
+            <li>Fix and add internal links throughout the site</li>
+            <li>Add and fix external links (e.g. supplier logos)</li>
+            <li>Track ranking changes over 6 months</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Facebook -->
+    <div class="target-card fade-up" onclick="toggleCard(this)">
+      <div class="target-card-header">
+        <div class="target-icon fb">📘</div>
+        <div>
+          <h3>Facebook</h3>
+          <span class="target-label">Social Presence</span>
+        </div>
+        <div class="target-toggle">+</div>
+      </div>
+      <p class="target-summary">CDE already has a page — we'll bring it to life with a consistent posting plan that builds local trust.</p>
+      <div class="target-detail">
+        <div class="target-detail-inner">
+          <ul>
+            <li>Optimise the existing CDE Facebook profile</li>
+            <li>Invite all friends to like the page</li>
+            <li>Regular posts: local news, project photos, testimonials, before &amp; afters, special offers, tips</li>
+            <li>Highlight unique services like EV Chargers and batteries</li>
+            <li>Join 3–5 local Facebook groups and become the known local electrician</li>
+            <li>Create a content library, brand guide, and posting schedule</li>
+            <li>Tagging other trades and local businesses for reach</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<div id="timeline" style="background:var(--forest); padding:80px 48px;">
+  <div class="inner" style="max-width:960px; margin:0 auto;">
+    <p class="section-eyebrow">Step by step</p>
+    <h2 class="section-title" style="color:var(--paper);">10-Step Roadmap</h2>
+    <div class="timeline-track">
+      <div class="timeline-step active">
+        <div class="timeline-dot">1</div>
+        <h4>Fix Crawl Issues &amp; Keyword Research</h4>
+        <p>Resolve existing website errors and research the best keywords for CDE</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot">2</div>
+        <h4>Update Website with Keywords &amp; Content</h4>
+        <p>Including updates related to AI search discovery</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot">3</div>
+        <h4>Blog Creation &amp; New Page Mapping</h4>
+        <p>Writing the first blog and mapping out future pages for expanded keywords</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot">4</div>
+        <h4>Enhance Google My Business &amp; Bing Places</h4>
+        <p>Optimise profiles; set up Bing Places if needed</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot">5</div>
+        <h4>Enhance Facebook &amp; Grow Followers</h4>
+        <p>Optimise the page and invite friends to like it</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot">6</div>
+        <h4>Set Up SEO Rank Tracking</h4>
+        <p>Tracking tools in place to monitor progress over time</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot">7</div>
+        <h4>Facebook Posting Schedule</h4>
+        <p>A clear, manageable plan for ongoing content</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot">8</div>
+        <h4>Create Facebook Content &amp; Imagery</h4>
+        <p>Post templates, prompts, and a creative library</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot">9</div>
+        <h4>Facebook Groups Strategy</h4>
+        <p>Plan for joining local groups and becoming the go-to local electrician</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot">10</div>
+        <h4>Handover Training</h4>
+        <p>Training Tash to manage and maintain everything confidently</p>
+      </div>
+    </div>
+    <div class="timeline-optional">
+      <p><strong>Optional future phase:</strong> AI agents to manage Facebook posting and SEO rank tracking automatically — costed separately when ready.</p>
+    </div>
+  </div>
+</div>
+
+<!-- COSTS -->
+<div id="costs" style="background:var(--sand); padding:80px 48px;">
+  <div class="inner" style="max-width:960px; margin:0 auto;">
+    <p class="section-eyebrow">What it costs</p>
+    <h2 class="section-title">Investment Estimate</h2>
+    <table class="costs-table">
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Hours</th>
+          <th style="text-align:right;">Estimate (ex. GST)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cost-item">Keyword research &amp; website updates</td>
+          <td class="cost-hours">10–12 hrs</td>
+          <td class="cost-range">$500 – $600</td>
+        </tr>
+        <tr>
+          <td class="cost-item">Blog &amp; new page mapping</td>
+          <td class="cost-hours">8–10 hrs</td>
+          <td class="cost-range">$400 – $500</td>
+        </tr>
+        <tr>
+          <td class="cost-item">Google My Business &amp; Bing Places</td>
+          <td class="cost-hours">2–4 hrs</td>
+          <td class="cost-range">$100 – $200</td>
+        </tr>
+        <tr>
+          <td class="cost-item">Facebook setup &amp; strategy</td>
+          <td class="cost-hours">2–4 hrs</td>
+          <td class="cost-range">$100 – $200</td>
+        </tr>
+        <tr>
+          <td class="cost-item">Handover training</td>
+          <td class="cost-hours">2–4 hrs</td>
+          <td class="cost-range">$100 – $200</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="costs-total">
+      <div>
+        <p class="costs-total-label">Total Estimated Investment</p>
+        <p class="costs-total-amount">$1,200 – $1,700 <span style="font-size:.9rem; font-weight:400;">+ GST</span></p>
+      </div>
+      <div style="text-align:right;">
+        <p class="costs-total-note">Rate: $50 per hour</p>
+        <p class="costs-total-note">24–34 hours total estimated</p>
+      </div>
+    </div>
+    <div class="cost-note-box">
+      <p>Work outside agreed scope will be quoted separately. No surprises.</p>
+      <p>Where Tash is doing the content writing and research, hours (and costs) are reduced accordingly.</p>
+      <p>Timelines depend on information being provided promptly — I'll let you know if anything is holding up progress.</p>
+    </div>
+  </div>
+</div>
+
+<!-- HANDOVER -->
+<section id="handover">
+  <p class="section-eyebrow">Leaving you in control</p>
+  <h2 class="section-title">What You'll Walk Away Knowing</h2>
+  <p style="color:var(--ink-soft); margin-bottom:32px;">Handover training can happen section by section — you don't have to wait until the end.</p>
+  <div class="handover-grid">
+    <div class="handover-item fade-up">Website updates</div>
+    <div class="handover-item fade-up">Creating new pages</div>
+    <div class="handover-item fade-up">Writing blog posts</div>
+    <div class="handover-item fade-up">Website SEO basics</div>
+    <div class="handover-item fade-up">Plugin updates</div>
+    <div class="handover-item fade-up">Google My Business management</div>
+    <div class="handover-item fade-up">Bing Places posting</div>
+    <div class="handover-item fade-up">Facebook page management</div>
+    <div class="handover-item fade-up">Facebook posting</div>
+    <div class="handover-item fade-up">Creating Facebook images</div>
+    <div class="handover-item fade-up">Facebook group management</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-eyebrow">Prepared by</p>
+  <p class="footer-brand">Blossoming Business AI</p>
+  <p class="footer-tagline">Where good ideas grow.</p>
+  <p class="footer-contact">Questions? <a href="mailto:sonja@blossomingbusiness.com.au">sonja@blossomingbusiness.com.au</a></p>
+</footer>
+
+<script>
+// Toggle target cards
+function toggleCard(card) {
+  const isOpen = card.classList.contains('open');
+  document.querySelectorAll('.target-card').forEach(c => c.classList.remove('open'));
+  if (!isOpen) card.classList.add('open');
+}
+
+// Scroll fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
